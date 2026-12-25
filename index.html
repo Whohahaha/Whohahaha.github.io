@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nathan</title>
-<meta name="description" content="Nathan — Medical Engineering, FAU Erlangen-Nürnberg. Projects and prototypes.">
+<meta name="description" content="Nathan — Medical Engineering, FAU Erlangen-Nürnberg. Projects, prototypes and photographs.">
 <meta property="og:title" content="Nathan">
-<meta property="og:description" content="Projects and prototypes · 项目与原型 · Projekte und Prototypen">
+<meta property="og:description" content="Projects, prototypes and photographs · 项目、原型与摄影 · Projekte, Prototypen und Fotografie">
 <meta property="og:url" content="https://whohahaha.live/">
 <meta name="theme-color" content="#f4f6f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1418" media="(prefers-color-scheme: dark)">
@@ -64,13 +64,63 @@ section.projects h2{font-size:13px;font-weight:600;letter-spacing:.1em;text-tran
 .body h3{font-size:20px;margin:0 0 2px;letter-spacing:-.01em}
 .meta{font-size:13px;color:var(--muted);margin:0 0 10px}
 .body p.desc{margin:0 0 16px;color:var(--muted);line-height:1.6;text-wrap:pretty;flex:1}
-.go{font-size:15px;font-weight:600;color:var(--accent)}
+.go{font-size:15px;font-weight:600;color:var(--accent);white-space:nowrap}
+
+/* photography: one wide card, a row of chapter covers + a text row.
+   Tiles are sized by their aspect ratio (--ar), so a row shares one height and no photo is cropped:
+   two rows (2 + 3) on phones, one row from 600px. */
+section.photos{margin-top:36px}
+section.photos h2{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+.gcard:hover{transform:none}
+.gcard:has(a:hover){border-color:var(--accent);box-shadow:0 12px 30px -20px rgba(0,0,0,.35)}
+.strip{display:flex;flex-wrap:wrap;gap:2px;background:var(--line)}
+.strip:not(:has(.tile)){display:none}
+.tile{position:relative;display:block;overflow:hidden;flex:var(--ar) 1 calc(var(--ar)*30%);min-width:0;aspect-ratio:var(--ar);background:var(--dc,#222);color:#fff;text-decoration:none}
+.tile img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1), opacity .4s}
+.tile::after{content:"";position:absolute;inset:auto 0 0 0;height:60%;pointer-events:none;
+  background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0));transition:opacity .3s}
+.cap{position:absolute;left:8px;right:4px;bottom:8px;z-index:1;font-size:12px;font-weight:500;
+  line-height:1.3;text-shadow:0 1px 6px rgba(0,0,0,.4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .3s, transform .3s}
+.tile:hover img{transform:scale(1.045)}
+.tile:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media (hover:hover){
+  .tile::after,.cap{opacity:0}
+  .cap{transform:translateY(4px)}
+  .tile:hover::after,.tile:hover .cap,.tile:focus-visible::after,.tile:focus-visible .cap{opacity:1;transform:none}
+}
+.gbody{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;padding:18px 24px 20px;text-decoration:none;color:inherit}
+.gbody h3{font-size:20px;margin:0 0 2px;letter-spacing:-.01em}
+.gbody .meta{margin:0 0 6px}
+.gbody .desc{margin:0;color:var(--muted);text-wrap:pretty}
+.gbody:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:0 0 16px 16px}
+.gbody:hover .go{text-decoration:underline;text-underline-offset:3px}
+
+@media (min-width:600px){
+  .strip{flex-wrap:nowrap}
+  .tile{flex-basis:0}
+}
 @media (min-width:900px){
-  main{display:grid;grid-template-columns:minmax(260px,1fr) 2fr;gap:64px;align-items:center;align-content:center}
+  .wrap{max-width:1160px}
+  main{display:grid;grid-template-columns:minmax(260px,1fr) 2.2fr;gap:64px;align-items:center;align-content:center}
+  .side{min-width:0}
   .intro{padding:0 0 28px}
   .intro p{font-size:17px}
   .grid{grid-template-columns:repeat(2,1fr)}
+  .art{height:104px}
+  .body{padding:18px 22px 20px}
+  .body p.desc{margin-bottom:12px}
+  section.photos{margin-top:28px}
+  section.projects h2,section.photos h2{margin-bottom:12px}
+  .gbody{padding:16px 22px 18px}
   .toProjects{display:none}
+}
+/* short laptop screens: keep everything on one screen */
+@media (min-width:900px) and (max-height:840px){
+  header.top{padding:14px 0}
+  main{padding-top:8px}
+  .art{height:84px}
+  section.photos{margin-top:22px}
+  footer{padding-top:16px}
 }
 
 footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom));font-size:13px;color:var(--muted)}
@@ -99,6 +149,7 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
       </nav>
     </section>
 
+    <div class="side">
     <section class="projects" id="projects">
       <h2 data-i18n="projects"></h2>
       <div class="grid">
@@ -144,6 +195,45 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
       </a>
       </div>
     </section>
+
+    <section class="photos" id="photos">
+      <h2 data-i18n="photos"></h2>
+      <div class="card gcard">
+        <!-- Chapter covers in shooting order, hotlinked from the gallery (ids: /data/manifest.json).
+             Each opens that photo; a cover that no longer exists removes its own tile. -->
+        <div class="strip">
+        <a class="tile" href="https://gallery.whohahaha.live/?p=europe-frame-039" style="--ar:1.0291;--dc:#a69d8c">
+          <img src="https://gallery.whohahaha.live/media/curated/europe-frame-039/thumb.webp" srcset="https://gallery.whohahaha.live/media/curated/europe-frame-039/w400.webp 400w, https://gallery.whohahaha.live/media/curated/europe-frame-039/thumb.webp 720w" sizes="(min-width:600px) 240px, 50vw" width="2048" height="1990" alt="" decoding="async" onerror="this.parentNode.remove()">
+          <span class="cap" data-i18n="ch.poland"></span>
+        </a>
+        <a class="tile" href="https://gallery.whohahaha.live/?p=europe-frame-048" style="--ar:1.0174;--dc:#5f6d87">
+          <img src="https://gallery.whohahaha.live/media/curated/europe-frame-048/thumb.webp" srcset="https://gallery.whohahaha.live/media/curated/europe-frame-048/w400.webp 400w, https://gallery.whohahaha.live/media/curated/europe-frame-048/thumb.webp 720w" sizes="(min-width:600px) 240px, 50vw" width="2048" height="2013" alt="" decoding="async" onerror="this.parentNode.remove()">
+          <span class="cap" data-i18n="ch.winter"></span>
+        </a>
+        <a class="tile" href="https://gallery.whohahaha.live/?p=china-frame-012" style="--ar:1.5081;--dc:#c2a483">
+          <img src="https://gallery.whohahaha.live/media/curated/china-frame-012/thumb.webp" srcset="https://gallery.whohahaha.live/media/curated/china-frame-012/w400.webp 400w, https://gallery.whohahaha.live/media/curated/china-frame-012/thumb.webp 720w" sizes="(min-width:600px) 240px, 50vw" width="2048" height="1358" alt="" decoding="async" onerror="this.parentNode.remove()">
+          <span class="cap" data-i18n="ch.hope"></span>
+        </a>
+        <a class="tile" href="https://gallery.whohahaha.live/?p=japan-frame-083" style="--ar:.9849;--dc:#463520">
+          <img src="https://gallery.whohahaha.live/media/curated/japan-frame-083/thumb.webp" srcset="https://gallery.whohahaha.live/media/curated/japan-frame-083/w400.webp 400w, https://gallery.whohahaha.live/media/curated/japan-frame-083/thumb.webp 709w" sizes="(min-width:600px) 240px, 50vw" width="2017" height="2048" alt="" decoding="async" onerror="this.parentNode.remove()">
+          <span class="cap" data-i18n="ch.tokyo"></span>
+        </a>
+        <a class="tile" href="https://gallery.whohahaha.live/?p=europe-frame-062" style="--ar:.6611;--dc:#535759">
+          <img src="https://gallery.whohahaha.live/media/curated/europe-frame-062/thumb.webp" srcset="https://gallery.whohahaha.live/media/curated/europe-frame-062/w400.webp 400w, https://gallery.whohahaha.live/media/curated/europe-frame-062/thumb.webp 476w" sizes="(min-width:600px) 240px, 50vw" width="1354" height="2048" alt="" decoding="async" onerror="this.parentNode.remove()">
+          <span class="cap" data-i18n="ch.later"></span>
+        </a>
+        </div>
+        <a class="gbody" href="https://gallery.whohahaha.live/">
+          <div>
+            <h3 data-i18n="g.title"></h3>
+            <p class="meta" data-i18n="g.meta"></p>
+            <p class="desc" data-i18n="g.desc"></p>
+          </div>
+          <span class="go"><span data-i18n="g.open"></span> →</span>
+        </a>
+      </div>
+    </section>
+    </div>
   </main>
 
   <footer>© 2026 Nathan · <a href="https://github.com/Whohahaha">github.com/Whohahaha</a></footer>
@@ -153,7 +243,7 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
 const T = {
   zh: {
     _lang: "zh-CN",
-    intro: "FAU 医学工程硕士在读。这里放我做的小工具和原型。",
+    intro: "FAU 医学工程硕士在读。这里放我做的小工具、原型，还有拍的照片。",
     toProjects: "看项目 ↓",
     gallery: "画廊 ↗",
     projects: "项目",
@@ -166,11 +256,16 @@ const T = {
     "ss.desc": "把 StudOn 课程文件自动同步到自己电脑，不会覆盖你的笔记。",
     "ss.t1": "开源 · MIT", "ss.t2": "FAU SSO + TOTP", "ss.t3": "增量同步",
     more: "介绍与下载",
-    open: "打开"
+    open: "打开",
+    photos: "摄影",
+    "g.title": "画廊", "g.meta": "胶片 · Pentacon Six TL、Rollei 35 SE",
+    "g.desc": "按拍摄顺序排的胶片照片，从华沙到现在的纽伦堡。",
+    "g.open": "进入画廊",
+    "ch.poland": "polski", "ch.winter": "冬天的路", "ch.hope": "期许", "ch.tokyo": "東京", "ch.later": "之后"
   },
   en: {
     _lang: "en",
-    intro: "Medical Engineering student at FAU. Small tools and prototypes I build.",
+    intro: "Medical Engineering student at FAU. Small tools and prototypes I build, and photographs I take.",
     toProjects: "See projects ↓",
     gallery: "Gallery ↗",
     projects: "Projects",
@@ -183,11 +278,16 @@ const T = {
     "ss.desc": "Keeps your StudOn course files in sync on your own computer, without overwriting your notes.",
     "ss.t1": "Open source · MIT", "ss.t2": "FAU SSO + TOTP", "ss.t3": "Incremental sync",
     more: "Details & download",
-    open: "Open"
+    open: "Open",
+    photos: "Photography",
+    "g.title": "Gallery", "g.meta": "Film · Pentacon Six TL, Rollei 35 SE",
+    "g.desc": "Film photographs in the order they were taken, from Warsaw to Nuremberg.",
+    "g.open": "Open gallery",
+    "ch.poland": "polski", "ch.winter": "Winter Roads", "ch.hope": "Hope", "ch.tokyo": "東京", "ch.later": "Afterward"
   },
   de: {
     _lang: "de",
-    intro: "Medizintechnik-Student an der FAU. Kleine Werkzeuge und Prototypen, die ich baue.",
+    intro: "Medizintechnik-Student an der FAU. Kleine Werkzeuge und Prototypen, die ich baue – und Fotos, die ich mache.",
     toProjects: "Zu den Projekten ↓",
     gallery: "Galerie ↗",
     projects: "Projekte",
@@ -200,7 +300,12 @@ const T = {
     "ss.desc": "Synchronisiert deine StudOn-Kursdateien auf den eigenen Rechner, ohne deine Notizen zu überschreiben.",
     "ss.t1": "Open Source · MIT", "ss.t2": "FAU SSO + TOTP", "ss.t3": "Inkrementeller Sync",
     more: "Details & Download",
-    open: "Öffnen"
+    open: "Öffnen",
+    photos: "Fotografie",
+    "g.title": "Galerie", "g.meta": "Analog · Pentacon Six TL, Rollei 35 SE",
+    "g.desc": "Analoge Fotos in der Reihenfolge der Aufnahme, von Warschau bis Nürnberg.",
+    "g.open": "Zur Galerie",
+    "ch.poland": "polski", "ch.winter": "Winter Roads", "ch.hope": "Hope", "ch.tokyo": "東京", "ch.later": "Afterward"
   }
 };
 
@@ -216,6 +321,8 @@ function setLang(k, save){
   const d = T[k];
   document.documentElement.lang = d._lang;
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = d[el.dataset.i18n]; });
+  /* the gallery has a Chinese edition under /zh/; everyone else gets the English one */
+  document.querySelectorAll('a[href^="https://gallery.whohahaha.live"]').forEach(a => { a.pathname = k === "zh" ? "/zh/" : "/"; });
   document.querySelectorAll("[data-set-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.setLang === k));
   if (save){ try{ localStorage.setItem("lang", k); }catch(e){} }
 }
